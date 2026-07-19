@@ -1,0 +1,322 @@
+<!DOCTYPE html>
+<html lang="zh-Hans">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover,user-scalable=no,maximum-scale=1">
+<title>Basic English — Learn 850 Words</title>
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="Basic English">
+<link rel="manifest" href="./manifest.json">
+<link rel="apple-touch-icon" href="./icon-192.png">
+<style>
+:root{color-scheme:light;--oxford:#1c3d50;--navy:#152c3a;--red:#c44d42;--sage:#5c8768;--sage-light:#eaf3ec;--bg:#f4f0ea;--surface:#fffef9;--text:#1c1916;--text2:#6e655b;--text3:#a0978c;--rule:#e6ded2;--safe-bot:env(safe-area-inset-bottom,0px);--tab-h:calc(56px + var(--safe-bot));--head-h:48px}
+*{margin:0;padding:0;box-sizing:border-box}
+html{-webkit-tap-highlight-color:transparent;font-size:16px}
+body{font-family:-apple-system,BlinkMacSystemFont,'Segoe UI','PingFang SC',sans-serif;background:var(--bg);color:var(--text);line-height:1.55;padding-bottom:var(--tab-h);padding-top:var(--head-h);overflow-x:hidden;max-width:100vw}
+#app-head{position:fixed;top:0;left:0;right:0;z-index:100;height:var(--head-h);background:var(--navy);color:#fff;display:flex;align-items:center;justify-content:space-between;padding:0 14px}
+.ah-title{font-family:Georgia,serif;font-size:16px;font-weight:700}
+.ah-sub{font-size:9px;opacity:.55;margin-left:6px;text-transform:uppercase}
+.ah-right{font-size:11px;opacity:.8;cursor:pointer}
+#tab-bar{position:fixed;bottom:0;left:0;right:0;z-index:100;height:var(--tab-h);background:var(--surface);border-top:1px solid var(--rule);display:flex;padding-bottom:var(--safe-bot)}
+#tab-bar button{flex:1;border:none;background:none;display:flex;flex-direction:column;align-items:center;justify-content:center;cursor:pointer;gap:1px;color:var(--text3);font-size:9px;font-weight:500;letter-spacing:.02em}
+#tab-bar button.active{color:var(--oxford)}
+.tbi{font-size:21px;line-height:1}
+#main-view{padding:10px 12px;max-width:600px;margin:0 auto}
+.panel{display:none}.panel.active{display:block}
+.card{background:var(--surface);border:1px solid var(--rule);border-radius:10px;padding:14px;margin-bottom:8px;box-shadow:0 1px 2px rgba(0,0,0,.04)}
+.card-h{font-family:Georgia,serif;font-size:15px;font-weight:700;margin-bottom:4px;color:var(--oxford)}
+.card-p{font-size:13px;color:var(--text2);line-height:1.6}
+.dash-hero{background:linear-gradient(135deg,var(--oxford),var(--navy));border-radius:10px;padding:18px 14px;color:#fff;margin-bottom:10px;overflow:hidden}
+.dh-greet{font-family:Georgia,serif;font-size:18px;font-weight:700;margin-bottom:2px}
+.dh-sub{font-size:12px;opacity:.7}
+.dh-stats{margin-top:10px;font-size:12px}
+.dh-stats span{display:block;opacity:.8;margin-bottom:1px}
+.qgrid{display:grid;grid-template-columns:1fr 1fr;gap:6px;margin-bottom:10px}
+.qcard{background:var(--surface);border:1px solid var(--rule);border-radius:10px;padding:12px;cursor:pointer;text-decoration:none;color:inherit}.qcard:active{transform:scale(.97);border-color:var(--oxford)}
+.qc-icon{font-size:24px;margin-bottom:4px}.qc-title{font-size:13px;font-weight:600;margin-bottom:2px;color:var(--oxford)}.qc-sub{font-size:10px;color:var(--text3)}
+.learn-card{background:var(--surface);border:1px solid var(--rule);border-radius:10px;min-height:260px;display:flex;flex-direction:column;align-items:center;justify-content:center;padding:24px 18px;cursor:pointer;user-select:none;margin-bottom:10px;box-shadow:0 2px 6px rgba(0,0,0,.06);position:relative}.learn-card:active{transform:scale(.98)}
+.lc-word{font-family:'Courier New',monospace;font-size:36px;font-weight:700;color:var(--text);text-align:center}.learn-card.flipped .lc-word{font-size:15px;color:var(--text3)}
+.lc-detail{font-size:15px;color:var(--text2);text-align:center;margin-top:8px}.learn-card.flipped .lc-detail{font-size:22px;color:var(--text);font-weight:600}
+.lc-hint{font-family:'Courier New',monospace;font-size:10px;color:var(--text3);position:absolute;bottom:12px}
+.learn-bar{display:flex;gap:6px;margin-bottom:14px}
+.learn-bar button{flex:1;padding:10px 0;border:1px solid var(--rule);border-radius:7px;background:var(--surface);font-size:13px;font-weight:600;cursor:pointer}
+.lb-easy{color:var(--sage);border-color:var(--sage)}.lb-good{color:var(--oxford);border-color:var(--oxford)}.lb-hard{color:var(--red);border-color:var(--red)}
+.chip-row{display:flex;gap:5px;overflow-x:auto;padding-bottom:3px;margin-bottom:10px;scrollbar-width:none}.chip-row::-webkit-scrollbar{display:none}
+.chip{font-family:'Courier New',monospace;font-size:10px;padding:6px 11px;border:1px solid var(--rule);border-radius:18px;background:var(--surface);color:var(--text2);white-space:nowrap;cursor:pointer;flex-shrink:0;user-select:none}
+.chip.active{background:var(--oxford);color:#fff;border-color:var(--oxford)}
+.sbox{position:relative;margin-bottom:10px}
+.sbox input{width:100%;padding:10px 12px 10px 36px;border:1px solid var(--rule);border-radius:7px;font-family:'Courier New',monospace;font-size:14px;background:var(--surface);color:var(--text)}
+.sbox::before{content:'\1F50D';position:absolute;left:10px;top:9px;font-size:14px}
+.wgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(100px,1fr));gap:5px}
+.wcell{background:var(--surface);border:1px solid var(--rule);border-radius:7px;padding:9px 10px;cursor:pointer;text-align:center}.wcell:active{transform:scale(.97)}
+.wc-w{font-family:'Courier New',monospace;font-size:14px;font-weight:600}.wc-c{font-family:'Courier New',monospace;font-size:8px;color:var(--text3);margin-top:1px}
+.quiz-card{background:var(--surface);border:1px solid var(--rule);border-radius:10px;padding:18px;margin-bottom:10px;text-align:center}
+.qz-prompt{font-size:11px;color:var(--text3);margin-bottom:6px;text-transform:uppercase;letter-spacing:.06em}
+.qz-question{font-family:'Courier New',monospace;font-size:26px;font-weight:700;margin-bottom:14px}
+.qz-options{display:grid;grid-template-columns:1fr 1fr;gap:6px}
+.qz-opt{padding:12px 6px;border:1px solid var(--rule);border-radius:7px;background:var(--surface);font-size:13px;cursor:pointer;font-weight:500}.qz-opt:active{transform:scale(.96)}
+.qz-opt.correct{background:var(--sage-light);border-color:var(--sage);color:var(--sage)}
+.qz-opt.wrong{background:#fdf2f0;border-color:var(--red);color:var(--red)}
+.info-bnr{background:#fdf2f0;border-left:3px solid var(--red);padding:9px 12px;border-radius:7px;margin-bottom:10px;font-size:12px;color:var(--text2);line-height:1.7}
+#toast{position:fixed;top:56px;left:50%;transform:translateX(-50%);z-index:400;background:var(--navy);color:#fff;padding:8px 18px;border-radius:16px;font-size:12px;font-weight:500;opacity:0;transition:opacity .2s;pointer-events:none}
+#toast.show{opacity:1}
+/* Auth */
+.auth-overlay{position:fixed;inset:0;z-index:300;background:var(--bg);display:flex;flex-direction:column;align-items:center;justify-content:center;padding:24px}
+.auth-overlay.hidden{display:none}
+.auth-box{background:var(--surface);border-radius:12px;padding:28px 20px;width:100%;max-width:340px;box-shadow:0 4px 16px rgba(0,0,0,.08)}
+.auth-box h2{font-family:Georgia,serif;font-size:22px;margin-bottom:4px;text-align:center;color:var(--oxford)}
+.asub{font-size:12px;color:var(--text3);text-align:center;margin-bottom:20px}
+.auth-box input{width:100%;padding:11px 12px;border:1px solid var(--rule);border-radius:8px;font-size:15px;margin-bottom:10px;background:var(--bg);color:var(--text)}.auth-box input:focus{outline:none;border-color:var(--oxford)}
+.btn-auth{width:100%;padding:12px;border:none;border-radius:8px;background:var(--oxford);color:#fff;font-size:15px;font-weight:600;cursor:pointer;margin-top:4px}
+.btn-sec{width:100%;padding:10px;border:1px solid var(--rule);border-radius:8px;background:transparent;color:var(--text2);font-size:14px;cursor:pointer;margin-top:6px}
+.auth-err{color:var(--red);font-size:12px;text-align:center;margin-bottom:8px;min-height:16px}
+</style>
+</head>
+<body>
+<div id="app-head">
+  <div><span class="ah-title">Basic English</span><span class="ah-sub">850 Words</span></div>
+  <span class="ah-right" id="userArea" onclick="showAuth()">Sign In</span>
+</div>
+<main id="main-view">
+  <div class="panel active" id="view-today">
+    <div class="dash-hero"><div class="dh-greet" id="dhGreet">Welcome</div><div class="dh-sub">Master 850 words with Ogden's method</div><div class="dh-stats"><span id="dhLearned">0 / 850 words</span><span id="dhTodayGoal">Today: 0 / 30</span><span id="dhXP">0 XP</span></div></div>
+    <div class="qgrid">
+      <div class="qcard" onclick="switchTab('learn')"><div class="qc-icon">&#x1F4DA;</div><div class="qc-title">Lessons</div><div class="qc-sub" id="qNextLesson">Start Lesson 1</div></div>
+      <div class="qcard" onclick="switchTab('quiz')"><div class="qc-icon">&#x1F3AF;</div><div class="qc-title">Quiz</div><div class="qc-sub">Test your memory</div></div>
+      <div class="qcard" onclick="switchTab('bank')"><div class="qc-icon">&#x1F4C7;</div><div class="qc-title">Word Bank</div><div class="qc-sub">850 words</div></div>
+      <div class="qcard" onclick="switchTab('write')"><div class="qc-icon">&#x270E;</div><div class="qc-title">Journal</div><div class="qc-sub">Write in Basic</div></div>
+    </div>
+    <div class="card"><div class="card-h">Today's Tip</div><div class="card-p" id="dailyTip"></div></div>
+  </div>
+  <div class="panel" id="view-learn">
+    <div class="info-bnr" id="learnBanner"></div>
+    <div class="learn-card" id="learnCard" onclick="flipLearnCard()"><div class="lc-word" id="lcWord"></div><div class="lc-detail" id="lcDetail"></div><div class="lc-hint">tap to flip</div></div>
+    <div class="learn-bar"><button class="lb-hard" onclick="rateCard('hard')">Hard</button><button class="lb-good" onclick="rateCard('good')">Good</button><button class="lb-easy" onclick="rateCard('easy')">Easy</button></div>
+    <div class="chip-row" id="lessonChips"></div>
+    <div style="font-size:11px;color:var(--text3);text-align:center" id="learnMeta"></div>
+  </div>
+  <div class="panel" id="view-bank">
+    <div class="sbox"><input type="text" id="bankSearch" placeholder="Search 850 words..."></div>
+    <div class="chip-row" id="bankChips"></div><div class="wgrid" id="bankGrid"></div>
+  </div>
+  <div class="panel" id="view-quiz">
+    <div class="quiz-card" id="quizCard"></div>
+    <div id="quizResult" style="display:none;text-align:center"><div style="font-family:Georgia;font-size:38px;font-weight:700;color:var(--oxford)" id="qrScore"></div><div style="font-size:13px;color:var(--text2);margin:6px 0 12px" id="qrLabel"></div><button onclick="startQuiz()" style="padding:9px 28px;border:none;border-radius:18px;background:var(--oxford);color:#fff;font-size:14px;font-weight:600;cursor:pointer">Try Again</button></div>
+  </div>
+  <div class="panel" id="view-write">
+    <div class="info-bnr"><strong>Rule:</strong> Write about things, thoughts, feelings. <em>Never translate word-by-word.</em></div>
+    <textarea id="writeText" style="width:100%;min-height:180px;padding:12px;border:1px solid var(--rule);border-radius:10px;font-family:Georgia;font-size:14px;line-height:1.8;background:var(--surface);resize:vertical" placeholder="Write here using only Basic English..."></textarea>
+    <div style="display:flex;gap:8px;margin-top:8px;font-size:12px"><span>Words: <b id="wsTotal">0</b></span><span style="color:var(--sage)">Basic: <b id="wsBasic">0</b></span><span style="color:var(--red)">Non-Basic: <b id="wsNon">0</b></span></div>
+    <div id="nbTags" style="display:flex;flex-wrap:wrap;gap:3px;margin-top:8px"></div>
+  </div>
+  <div class="panel" id="view-profile">
+    <div style="text-align:center;padding:8px 0 10px"><div style="font-family:Georgia;font-size:40px;font-weight:700;color:var(--oxford)" id="phLevel">Lv.1</div><div style="font-size:12px;color:var(--text3)">Basic English Learner</div></div>
+    <div style="display:grid;grid-template-columns:1fr 1fr 1fr;gap:6px;margin-bottom:10px">
+      <div class="card" style="text-align:center"><div style="font-family:Georgia;font-size:22px;font-weight:700;color:var(--oxford)" id="scWords">0</div><div style="font-size:10px;color:var(--text3)">Words</div></div>
+      <div class="card" style="text-align:center"><div style="font-family:Georgia;font-size:22px;font-weight:700;color:var(--oxford)" id="scStreak">0</div><div style="font-size:10px;color:var(--text3)">Streak</div></div>
+      <div class="card" style="text-align:center"><div style="font-family:Georgia;font-size:22px;font-weight:700;color:var(--oxford)" id="scXP">0</div><div style="font-size:10px;color:var(--text3)">XP</div></div>
+    </div>
+    <div class="card"><div class="card-h">Ogden's 5-Step Method</div><div class="card-p"><strong>1.</strong> Read 850-word list daily (15 min)<br><strong>2.</strong> Learn 16 operators + 2 auxiliaries<br><strong>3.</strong> Build reading, then speaking, then writing<br><strong>4.</strong> Never translate word-by-word<br><strong>5.</strong> Write a diary in Basic every day</div></div>
+  </div>
+</main>
+<nav id="tab-bar">
+  <button class="active" data-view="today"><span class="tbi">&#x1F3E0;</span>Today</button>
+  <button data-view="learn"><span class="tbi">&#x1F4DA;</span>Learn</button>
+  <button data-view="bank"><span class="tbi">&#x1F4C7;</span>Bank</button>
+  <button data-view="quiz"><span class="tbi">&#x1F3AF;</span>Quiz</button>
+  <button data-view="profile"><span class="tbi">&#x1F464;</span>Me</button>
+</nav>
+<div class="auth-overlay hidden" id="authOverlay">
+  <div class="auth-box">
+    <h2 id="authTitle">Sign In</h2><div class="asub" id="authSub">Sync your progress</div><div class="auth-err" id="authErr"></div>
+    <input type="email" id="authEmail" placeholder="Email"><input type="password" id="authPass" placeholder="Password"><input type="text" id="authName" placeholder="Name" style="display:none">
+    <button class="btn-auth" id="authBtn" onclick="handleAuth()">Sign In</button>
+    <button class="btn-sec" id="authToggle" onclick="toggleAuthMode()">Create account</button>
+    <button class="btn-sec" onclick="skipAuth()" style="font-size:12px;color:var(--text3)">Continue without account</button>
+  </div>
+</div>
+<div id="toast"></div>
+<script>
+// ======== WORD DATA ========
+var WORD_BANK={operations:["come","get","give","go","keep","let","make","put","seem","take","be","do","have","say","see","send","may","will","about","across","after","against","among","at","before","between","by","down","from","in","off","on","over","through","to","under","up","with","as","for","of","till","than","a","the","all","any","every","little","much","no","other","some","such","that","this","I","he","you","who","and","because","but","or","if","though","while","how","when","where","why","again","ever","far","forward","here","near","now","out","still","then","there","together","well","almost","enough","even","not","only","quite","so","very","tomorrow","yesterday","north","south","east","west","please","yes" ], things_general:["account","act","addition","adjustment","advertisement","agreement","air","amount","amusement","animal","answer","apparatus","approval","argument","art","attack","attempt","attention","attraction","authority","back","balance","base","behavior","belief","birth","bit","bite","blood","blow","body","brass","bread","breath","brother","building","burn","burst","business","butter","canvas","care","cause","chalk","chance","change","cloth","coal","color","comfort","committee","company","comparison","competition","condition","connection","control","cook","copper","copy","cork","cotton","cough","country","cover","crack","credit","crime","crush","cry","current","curve","damage","danger","daughter","day","death","debt","decision","degree","design","desire","destruction","detail","development","digestion","direction","discovery","discussion","disease","disgust","distance","distribution","division","doubt","drink","driving","dust","earth","edge","education","effect","end","error","event","example","exchange","existence","expansion","experience","expert","fact","fall","family","father","fear","feeling","fiction","field","fight","fire","flame","flight","flower","fold","food","force","form","friend","front","fruit","glass","gold","government","grain","grass","grip","group","growth","guide","harbor","harmony","hate","hearing","heat","help","history","hole","hope","hour","humor","ice","idea","impulse","increase","industry","ink","insect","instrument","insurance","interest","invention","iron","jelly","join","journey","judge","jump","kick","kiss","knowledge","land","language","laugh","law","lead","learning","leather","letter","level","lift","light","limit","linen","liquid","list","look","loss","love","machine","man","manager","mark","market","mass","meal","measure","meat","meeting","memory","metal","middle","milk","mind","mine","minute","mist","money","month","morning","mother","motion","mountain","move","music","name","nation","need","news","night","noise","note","number","observation","offer","oil","operation","opinion","order","organization","ornament","owner","page","pain","paint","paper","part","paste","payment","peace","person","place","plant","play","pleasure","point","poison","polish","porter","position","powder","power","price","print","process","produce","profit","property","prose","protest","pull","punishment","purpose","push","quality","question","rain","range","rate","ray","reaction","reading","reason","record","regret","relation","religion","representative","request","respect","rest","reward","rhythm","rice","river","road","roll","room","rub","rule","run","salt","sand","scale","science","sea","seat","secretary","selection","self","sense","servant","sex","shade","shake","shame","shock","side","sign","silk","silver","sister","size","sky","sleep","slip","slope","smash","smell","smile","smoke","snow","soap","society","son","song","sort","sound","soup","space","stage","start","statement","steam","steel","step","stitch","stone","stop","story","stretch","structure","substance","sugar","suggestion","summer","support","surprise","swim","system","talk","taste","tax","teaching","tendency","test","theory","thing","thought","thunder","time","tin","top","touch","trade","transport","trick","trouble","turn","twist","unit","use","value","verse","vessel","view","voice","walk","war","wash","waste","water","wave","wax","way","weather","week","weight","wind","wine","winter","woman","wood","wool","word","work","wound","writing","year"], things_picturable:["angle","ant","apple","arch","arm","army","baby","bag","ball","band","basin","basket","bath","bed","bee","bell","berry","bird","blade","board","boat","bone","book","boot","bottle","box","boy","brain","brake","branch","brick","bridge","brush","bucket","bulb","button","cake","camera","card","cart","carriage","cat","chain","cheese","chest","chin","church","circle","clock","cloud","coat","collar","comb","cord","cow","cup","curtain","cushion","dog","door","drain","drawer","dress","drop","ear","egg","engine","eye","face","farm","feather","finger","fish","flag","floor","fly","foot","fork","fowl","frame","garden","girl","glove","goat","gun","hair","hammer","hand","hat","head","heart","hook","horn","horse","hospital","house","island","jewel","kettle","key","knee","knife","knot","leaf","leg","library","line","lip","lock","map","match","monkey","moon","mouth","muscle","nail","neck","needle","nerve","net","nose","nut","office","orange","oven","parcel","pen","pencil","picture","pig","pin","pipe","plane","plate","plough","plow","pocket","pot","potato","prison","pump","rail","rat","receipt","ring","rod","roof","root","sail","school","scissors","screw","seed","sheep","shelf","ship","shirt","shoe","skin","skirt","snake","sock","spade","sponge","spoon","spring","square","stamp","star","station","stem","stick","stocking","stomach","store","street","sun","table","tail","thread","throat","thumb","ticket","toe","tongue","tooth","town","train","tray","tree","trousers","umbrella","wall","watch","wheel","whip","whistle","window","wing","wire","worm"], qualities_general:["able","acid","angry","automatic","beautiful","black","boiling","bright","broken","brown","cheap","chemical","chief","clean","clear","common","complex","conscious","cut","deep","dependent","early","elastic","electric","equal","fat","fertile","first","fixed","flat","free","frequent","full","general","good","great","grey","gray","hanging","happy","hard","healthy","high","hollow","important","kind","like","living","long","male","married","material","medical","military","natural","necessary","new","normal","open","parallel","past","physical","political","poor","possible","present","private","probable","quick","quiet","ready","red","regular","responsible","right","round","same","second","separate","serious","sharp","smooth","sticky","stiff","straight","strong","sudden","sweet","tall","thick","tight","tired","true","violent","waiting","warm","wet","wide","wise","yellow","young"], qualities_opposites:["awake","bad","bent","bitter","blue","certain","cold","complete","cruel","dark","dead","dear","delicate","different","dirty","dry","false","feeble","female","foolish","future","green","ill","last","late","left","loose","loud","low","mixed","narrow","old","opposite","public","rough","sad","safe","secret","short","shut","simple","slow","small","soft","solid","special","strange","thin","white","wrong"]};
+var CAT_LABELS={operations:'Operations',things_general:'Things General',things_picturable:'Things Picturable',qualities_general:'Qualities General',qualities_opposites:'Qualities Opposites'};
+var ALL=[];(function(){var cats=Object.keys(WORD_BANK);for(var ci=0;ci<cats.length;ci++){var c=cats[ci];for(var wi=0;wi<WORD_BANK[c].length;wi++)ALL.push({word:WORD_BANK[c][wi],cat:c})}})();
+function findCat(w){for(var i=0;i<ALL.length;i++){if(ALL[i].word===w)return CAT_LABELS[ALL[i].cat]}return''}
+
+var LESSONS=[];(function(){var cats=['operations','things_picturable','things_general','qualities_general','qualities_opposites'];var pools={};for(var ci=0;ci<cats.length;ci++){var c=cats[ci];pools[c]=[];for(var wj=0;wj<WORD_BANK[c].length;wj++)pools[c].push(WORD_BANK[c][wj]);for(var k=pools[c].length-1;k>0;k--){var j=Math.floor(Math.random()*(k+1));var t=pools[c][k];pools[c][k]=pools[c][j];pools[c][j]=t}}for(var l=0;l<30;l++){var g=[];var ratios;if(l<5)ratios={operations:5,things_picturable:8,things_general:8,qualities_general:5,qualities_opposites:2};else if(l<15)ratios={operations:3,things_picturable:5,things_general:10,qualities_general:7,qualities_opposites:3};else ratios={operations:2,things_picturable:3,things_general:12,qualities_general:8,qualities_opposites:3};var rcats=Object.keys(ratios);for(var ri=0;ri<rcats.length;ri++){var rc=rcats[ri],rr=ratios[rc];for(var rk=0;rk<rr&&pools[rc].length>0;rk++)g.push(pools[rc].pop());}var remaining=[];for(var rj=0;rj<cats.length&&g.length<28;rj++){var cc=cats[rj];while(pools[cc].length>0&&remaining.length<(28-g.length))remaining.push(pools[cc].pop());}for(var ri2=0;ri2<Math.min(remaining.length,28-g.length);ri2++)g.push(remaining[ri2]);LESSONS.push(g)}})();
+
+// ======== STORAGE ========
+function storeGet(k,d){try{var v=localStorage.getItem('be_'+k);return v?JSON.parse(v):d}catch(e){return d}}
+function storeSet(k,v){try{localStorage.setItem('be_'+k,JSON.stringify(v))}catch(e){}}
+var USERS=storeGet('users',{});
+var currentUser=storeGet('currentUser',null);
+function getUserState(){
+  var def={learnedWords:{},todaysWords:[],lastDay:'',streak:0,xp:0,currentLesson:0,lessonProgress:{},journalCount:0};
+  if(!currentUser)return storeGet('anonState',def);
+  return storeGet('state_'+currentUser.email,def);
+}
+var state=getUserState();
+function saveState(){if(!currentUser)storeSet('anonState',state);else storeSet('state_'+currentUser.email,state)}
+
+// ======== AUTH ========
+var authMode='login';
+function updateUserBadge(){
+  if(currentUser){document.getElementById('userArea').textContent=currentUser.name||currentUser.email;document.getElementById('userArea').onclick=null}
+  else{document.getElementById('userArea').textContent='Sign In';document.getElementById('userArea').onclick=showAuth}
+}
+function showAuth(){document.getElementById('authOverlay').classList.remove('hidden')}
+function skipAuth(){document.getElementById('authOverlay').classList.add('hidden');updateUserBadge();renderDashboard()}
+function toggleAuthMode(){
+  authMode=authMode==='login'?'register':'login';document.getElementById('authErr').textContent='';
+  if(authMode==='login'){document.getElementById('authTitle').textContent='Sign In';document.getElementById('authSub').textContent='Welcome back';document.getElementById('authName').style.display='none';document.getElementById('authBtn').textContent='Sign In';document.getElementById('authToggle').textContent='Create account'}
+  else{document.getElementById('authTitle').textContent='Create Account';document.getElementById('authSub').textContent='Start learning Basic English';document.getElementById('authName').style.display='block';document.getElementById('authBtn').textContent='Create Account';document.getElementById('authToggle').textContent='Already have an account?'}
+}
+function handleAuth(){
+  var email=document.getElementById('authEmail').value.trim(),pass=document.getElementById('authPass').value,name=document.getElementById('authName').value.trim();
+  var err=document.getElementById('authErr');
+  if(!email||!pass){err.textContent='Please fill all fields';return}
+  if(authMode==='register'){
+    if(!name){err.textContent='Please enter your name';return}
+    if(USERS[email]){err.textContent='Account already exists';return}
+    USERS[email]={email:email,pass:pass,name:name,createdAt:Date.now()};storeSet('users',USERS);
+    currentUser=USERS[email];storeSet('currentUser',currentUser);
+    state=storeGet('state_'+email,getUserState());document.getElementById('authOverlay').classList.add('hidden');
+    toast('Welcome, '+name+'!');updateUserBadge();renderDashboard();
+  }else{
+    if(!USERS[email]||USERS[email].pass!==pass){err.textContent='Invalid email or password';return}
+    currentUser=USERS[email];storeSet('currentUser',currentUser);
+    state=storeGet('state_'+email,getUserState());document.getElementById('authOverlay').classList.add('hidden');
+    toast('Welcome back, '+currentUser.name+'!');updateUserBadge();renderDashboard();
+  }
+}
+
+// ======== TAB ========
+function switchTab(name){
+  var btns=document.querySelectorAll('#tab-bar button');for(var i=0;i<btns.length;i++)btns[i].classList.remove('active');
+  var tb=document.querySelector('#tab-bar button[data-view="'+name+'"]');if(tb)tb.classList.add('active');
+  var panels=document.querySelectorAll('.panel');for(var j=0;j<panels.length;j++)panels[j].classList.remove('active');
+  var el=document.getElementById('view-'+name);if(el)el.classList.add('active');
+  if(name==='today')renderDashboard();if(name==='learn')renderLearn();if(name==='bank')renderBank();
+  if(name==='quiz')startQuiz();if(name==='profile')renderProfile();
+}
+(function(){var btns=document.querySelectorAll('#tab-bar button');for(var i=0;i<btns.length;i++){(function(b){b.addEventListener('click',function(){switchTab(b.dataset.view)})})(btns[i])}})();
+function toast(msg){var t=document.getElementById('toast');t.textContent=msg;t.classList.add('show');setTimeout(function(){t.classList.remove('show')},1800)}
+
+// ======== STREAK ========
+function checkStreak(){
+  var today=new Date().toISOString().split('T')[0];if(state.lastDay===today)return;
+  var yesterday=new Date(Date.now()-86400000).toISOString().split('T')[0];
+  if(state.lastDay===yesterday)state.streak++;else if(state.lastDay!=='')state.streak=1;else state.streak=1;
+  state.lastDay=today;state.todaysWords=[];saveState()
+}
+
+// ======== DASHBOARD ========
+function renderDashboard(){
+  checkStreak();updateUserBadge();
+  var hr=new Date().getHours();document.getElementById('dhGreet').textContent=hr<12?'Good morning':hr<18?'Good afternoon':'Good evening';
+  var l=Object.keys(state.learnedWords).length;document.getElementById('dhLearned').textContent=l+' / 850 words';
+  document.getElementById('dhTodayGoal').textContent='Today: '+state.todaysWords.length+' / 30';document.getElementById('dhXP').textContent=state.xp+' XP';
+  var li=state.currentLesson<30?state.currentLesson+1:30;document.getElementById('qNextLesson').textContent=li<=30?'Continue Lesson '+li:'All done!';
+  var tips=['\"There are no verbs in Basic English.\" Use operator + noun.','12 glider words never stressed: a,the,and,of,for,from,to,than,is,some,have,that.','Start 30 words/day. Speed up to 50-100/hr.','Read first, then speak, then write.','Never translate word-by-word.','16 operators + 20 directives = thousands of verbs.','\"enter\" = go in · \"prepare\" = get ready','Keep a diary in Basic every day.'];
+  document.getElementById('dailyTip').textContent=tips[new Date().getDate()%tips.length]
+}
+
+// ======== LEARN ========
+var ls={idx:0,flipped:false};
+function renderLearn(){
+  document.getElementById('learnBanner').innerHTML=state.currentLesson>=30?'<strong>All done!</strong>':'<strong>Lesson '+(state.currentLesson+1)+'/30</strong>';
+  ls.words=LESSONS[Math.min(state.currentLesson,29)];
+  if(!state.lessonProgress[state.currentLesson])state.lessonProgress[state.currentLesson]=0;
+  ls.idx=state.lessonProgress[state.currentLesson]||0;if(ls.idx>=ls.words.length)ls.idx=0;
+  showLearnCard();renderLessonChips()
+}
+function renderLessonChips(){
+  var h='';for(var i=0;i<30;i++){var done=state.lessonProgress[i]&&state.lessonProgress[i]>=LESSONS[i].length;var cur=i===state.currentLesson;h+='<span class="chip'+(done?' active':'')+'" onclick="state.currentLesson='+i+';saveState();renderLearn()" style="cursor:pointer'+(cur?';font-weight:700;border-color:var(--oxford)':'')+'">'+(done?'✓':'')+'L'+(i+1)+'</span>'}
+  document.getElementById('lessonChips').innerHTML=h
+}
+function showLearnCard(){
+  var w=ls.words[ls.idx];document.getElementById('lcWord').textContent=w;document.getElementById('lcDetail').textContent=findCat(w);
+  document.getElementById('learnMeta').textContent=(ls.idx+1)+' / '+ls.words.length;
+  ls.flipped=false;document.getElementById('learnCard').classList.remove('flipped')
+}
+function flipLearnCard(){ls.flipped=!ls.flipped;document.getElementById('learnCard').classList.toggle('flipped',ls.flipped)}
+function rateCard(level){
+  var w=ls.words[ls.idx];state.learnedWords[w]=Date.now();state.xp+=(level==='easy'?5:level==='good'?3:1);state.todaysWords.push(w);
+  ls.idx++;state.lessonProgress[state.currentLesson]=ls.idx;
+  if(ls.idx>=ls.words.length&&state.currentLesson<29)state.currentLesson++;
+  saveState();showLearnCard();renderDashboard()
+}
+// swipe
+(function(){var lc=document.getElementById('learnCard'),tx=0;if(lc){lc.addEventListener('touchstart',function(e){tx=e.touches[0].clientX});lc.addEventListener('touchend',function(e){if(Math.abs(e.changedTouches[0].clientX-tx)>80)flipLearnCard()})}})();
+
+// ======== WORD BANK ========
+var bankCat='all',bankQ='';
+var bankChipsData=[['all','All (850)'],['operations','Ops (100)'],['things_general','Things (400)'],['things_picturable','Picturable (200)'],['qualities_general','Qualities (100)'],['qualities_opposites','Opposites (50)']];
+function initBank(){
+  var h='';for(var i=0;i<bankChipsData.length;i++)h+='<span class="chip'+(bankChipsData[i][0]==='all'?' active':'')+'" data-bc="'+bankChipsData[i][0]+'">'+bankChipsData[i][1]+'</span>';
+  document.getElementById('bankChips').innerHTML=h;
+  var chips=document.querySelectorAll('#bankChips .chip');for(var ci=0;ci<chips.length;ci++){chips[ci].addEventListener('click',function(){bankCat=this.dataset.bc;var ac=document.querySelectorAll('#bankChips .chip');for(var a=0;a<ac.length;a++)ac[a].classList.remove('active');this.classList.add('active');renderBank()})}
+  document.getElementById('bankSearch').addEventListener('input',function(){bankQ=this.value.toLowerCase();renderBank()});renderBank()
+}
+function renderBank(){
+  var words=[];for(var i=0;i<ALL.length;i++){var w=ALL[i];if(bankCat!=='all'&&w.cat!==bankCat)continue;if(bankQ&&w.word.toLowerCase().indexOf(bankQ)===-1)continue;words.push(w)}
+  var el=document.getElementById('bankGrid');if(words.length===0){el.innerHTML='<div style="grid-column:1/-1;text-align:center;padding:30px;color:var(--text3)">No words</div>';return}
+  var h='';for(var j=0;j<words.length;j++){var w2=words[j];h+='<div class="wcell"><div class="wc-w">'+w2.word+'</div><div class="wc-c">'+CAT_LABELS[w2.cat]+'</div></div>'}el.innerHTML=h
+}
+initBank();
+
+// ======== QUIZ ========
+var qQuestions=[],qIdx=0,qScore=0;
+function startQuiz(){
+  document.getElementById('quizCard').style.display='block';document.getElementById('quizResult').style.display='none';
+  qIdx=0;qScore=0;qQuestions=[];var pool=ALL.slice();for(var i=pool.length-1;i>0;i--){var j=Math.floor(Math.random()*(i+1));var t=pool[i];pool[i]=pool[j];pool[j]=t}
+  var qn=Math.min(15,pool.length);
+  for(var qi=0;qi<qn;qi++){var cw=pool[qi];var opts=[];opts.push({text:CAT_LABELS[cw.cat],correct:true});var others=[];for(var wk=0;wk<pool.length&&others.length<3;wk++){if(pool[wk].cat!==cw.cat)others.push(pool[wk])}for(var oi=0;oi<3;oi++)opts.push({text:CAT_LABELS[others[oi].cat],correct:false});for(var si=opts.length-1;si>0;si--){var sj=Math.floor(Math.random()*(si+1));var st=opts[si];opts[si]=opts[sj];opts[sj]=st}qQuestions.push({word:cw.word,opts:opts})}
+  showQuizQ()
+}
+function showQuizQ(){
+  if(qIdx>=qQuestions.length){endQuiz();return}var q=qQuestions[qIdx];
+  var h='<div class="qz-prompt">Category of this word?</div><div class="qz-question">'+q.word+'</div><div class="qz-options">';
+  for(var i=0;i<q.opts.length;i++)h+='<button class="qz-opt" onclick="answerQ('+i+')">'+q.opts[i].text+'</button>';h+='</div>';
+  document.getElementById('quizCard').innerHTML=h
+}
+function answerQ(idx){
+  var q=qQuestions[qIdx];var btns=document.querySelectorAll('#quizCard .qz-opt');for(var i=0;i<btns.length;i++)btns[i].disabled=true;
+  if(q.opts[idx].correct){btns[idx].classList.add('correct');qScore++;state.xp+=3}else{btns[idx].classList.add('wrong');for(var j=0;j<btns.length;j++){if(q.opts[j].correct)btns[j].classList.add('correct')}}
+  qIdx++;saveState();setTimeout(showQuizQ,1000)
+}
+function endQuiz(){
+  document.getElementById('quizCard').style.display='none';document.getElementById('quizResult').style.display='block';
+  document.getElementById('qrScore').textContent=qScore+' / '+qQuestions.length;
+  document.getElementById('qrLabel').textContent=qScore/qQuestions.length>=.8?'Excellent!':qScore/qQuestions.length>=.5?'Good!':'Keep practicing!';
+  for(var i=0;i<qQuestions.length;i++)state.todaysWords.push(qQuestions[i].word);saveState();renderDashboard()
+}
+
+// ======== WRITE ========
+(function(){
+  var bs={};for(var i=0;i<ALL.length;i++)bs[ALL[i].word]=true;
+  var irreg=['is','am','are','was','were','been','being','has','had','having','does','did','done','doing','comes','came','coming','goes','went','going','gone','gets','got','getting','gives','gave','given','giving','makes','made','making','puts','putting','takes','took','taken','taking','keeps','kept','keeping','lets','letting','seems','seemed','says','said','saying','sees','saw','seen','seeing','sends','sent','sending','would','might','could','him','his','her','its','our','us','them','their','me','my','mine'];
+  function isBasic(w){var c=w.toLowerCase().replace(/[^a-z']/g,'');if(!c||c.length<=1)return true;if(bs[c]||bs[c+'s']||bs[c+'es']||bs[c+'ing']||bs[c+'ed']||bs[c+'er']||bs[c+'ly'])return true;if(/^\d+$/.test(c))return true;for(var ri=0;ri<irreg.length;ri++){if(irreg[ri]===c)return true}return false}
+  document.getElementById('writeText').addEventListener('input',function(){
+    var words=this.value.match(/\b[\w']+\b/g)||[],nb=[];
+    for(var wi=0;wi<words.length;wi++){if(!isBasic(words[wi]))nb.push(words[wi].toLowerCase().replace(/[^a-z']/g,''))}
+    var uniq=[];for(var ui=0;ui<nb.length;ui++){if(uniq.indexOf(nb[ui])===-1)uniq.push(nb[ui])}
+    document.getElementById('wsTotal').textContent=words.length;document.getElementById('wsBasic').textContent=words.length-nb.length;document.getElementById('wsNon').textContent=nb.length;
+    var tags=document.getElementById('nbTags');if(uniq.length>0){var ht='';for(var ti=0;ti<uniq.length;ti++)ht+='<span style="font-family:Courier New;font-size:10px;padding:2px 7px;background:#fdf2f0;color:#c44d42;border-radius:3px;margin:2px">'+uniq[ti]+'</span>';tags.innerHTML=ht}else{tags.innerHTML=this.value.trim()?'<span style="font-size:11px;color:var(--sage)">All Basic ✓</span>':''}
+    if(this.value.trim()){state.todaysWords.push(this.value.trim().split(/\s+/)[0]);saveState()}
+  })
+})();
+
+// ======== PROFILE ========
+function renderProfile(){checkStreak();updateUserBadge();
+  document.getElementById('phLevel').textContent='Lv.'+(Math.floor(state.xp/100)+1);
+  document.getElementById('scWords').textContent=Object.keys(state.learnedWords).length;
+  document.getElementById('scStreak').textContent=state.streak;document.getElementById('scXP').textContent=state.xp
+}
+
+// ======== START ========
+updateUserBadge();if(!currentUser){showAuth()}else{renderDashboard()}
+</script>
+</body>
+</html>
