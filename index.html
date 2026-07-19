@@ -1,0 +1,725 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover, user-scalable=no">
+<title>Basic English · Ogden</title>
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="Basic English">
+<link rel="manifest" href="./manifest.json">
+<link rel="apple-touch-icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='192' height='192' viewBox='0 0 192 192'%3E%3Crect width='192' height='192' rx='32' fill='%23b5342e'/%3E%3Ctext x='96' y='108' text-anchor='middle' fill='white' font-family='Georgia,serif' font-size='72' font-weight='bold'%3EBE%3C/text%3E%3Ctext x='96' y='146' text-anchor='middle' fill='rgba(255,255,255,0.7)' font-family='system-ui,sans-serif' font-size='18' font-weight='500'%3E850%3C/text%3E%3C/svg%3E">
+<style>
+:root {
+  color-scheme: light;
+  --bg: #f7f4ee;
+  --card: #fffef9;
+  --text: #1c1814;
+  --text2: #6b6459;
+  --text3: #a49989;
+  --accent: #c0392b;
+  --accent-light: rgba(192,57,43,.08);
+  --sage: #4a7358;
+  --sage-light: rgba(74,115,88,.1);
+  --rule: #e8e2d6;
+  --safe-bottom: env(safe-area-inset-bottom, 0px);
+  --tab-h: calc(56px + var(--safe-bottom));
+  --header-h: 52px;
+}
+*{margin:0;padding:0;box-sizing:border-box}
+*:focus{outline:none}
+html{-webkit-tap-highlight-color:transparent;font-size:16px;-webkit-text-size-adjust:100%}
+body{
+  font-family: Georgia,'Times New Roman',serif;
+  background:var(--bg);
+  color:var(--text);
+  line-height:1.55;
+  -webkit-font-smoothing:antialiased;
+  overscroll-behavior:none;
+  padding-bottom:var(--tab-h);
+  padding-top:var(--header-h);
+  overflow-x:hidden;
+}
+
+/* Header */
+#app-header{
+  position:fixed;top:0;left:0;right:0;z-index:100;
+  height:var(--header-h);
+  background:var(--card);
+  border-bottom:1px solid var(--rule);
+  display:flex;align-items:center;justify-content:space-between;
+  padding:0 16px;
+  -webkit-backdrop-filter:blur(8px);backdrop-filter:blur(8px);
+  opacity:.98;
+}
+#app-header .h-title{font-size:17px;font-weight:700;letter-spacing:.01em}
+#app-header .h-sub{font-size:11px;color:var(--text3);font-family:system-ui,sans-serif;text-transform:uppercase;letter-spacing:.06em;margin-left:8px}
+
+/* Bottom tab bar */
+#tab-bar{
+  position:fixed;bottom:0;left:0;right:0;z-index:100;
+  height:var(--tab-h);
+  background:var(--card);
+  border-top:1px solid var(--rule);
+  display:flex;
+  padding-bottom:var(--safe-bottom);
+  -webkit-backdrop-filter:blur(8px);backdrop-filter:blur(8px);
+  opacity:.98;
+}
+#tab-bar button{
+  flex:1;border:none;background:none;
+  display:flex;flex-direction:column;align-items:center;justify-content:center;
+  cursor:pointer;padding:6px 0;gap:2px;
+  color:var(--text3);font-family:system-ui,sans-serif;
+  transition:color .15s;
+}
+#tab-bar button.active{color:var(--accent)}
+#tab-bar button .tb-icon{font-size:20px;line-height:1}
+#tab-bar button .tb-label{font-size:10px;font-weight:500;letter-spacing:.02em}
+
+/* Main view */
+#main-view{padding:12px 14px;max-width:640px;margin:0 auto}
+.tab-view{display:none}
+.tab-view.active{display:block}
+
+/* Cards */
+.card{
+  background:var(--card);
+  border:1px solid var(--rule);
+  border-radius:8px;
+  padding:14px 16px;
+  margin-bottom:8px;
+  box-shadow:0 1px 2px rgba(0,0,0,.04);
+}
+
+/* Search */
+.search-wrap{
+  position:relative;margin-bottom:12px;
+}
+.search-wrap input{
+  width:100%;padding:10px 12px 10px 34px;
+  border:1px solid var(--rule);border-radius:8px;
+  font-family:'Courier New',monospace;font-size:15px;
+  background:var(--card);color:var(--text);
+}
+.search-wrap input::placeholder{color:var(--text3)}
+.search-wrap::before{
+  content:'🔍';position:absolute;left:10px;top:10px;font-size:14px;
+}
+
+/* Category chips - horizontal scroll */
+.chip-scroll{
+  display:flex;gap:6px;overflow-x:auto;padding-bottom:4px;margin-bottom:12px;
+  -webkit-overflow-scrolling:touch;
+  scrollbar-width:none;
+}
+.chip-scroll::-webkit-scrollbar{display:none}
+.chip{
+  font-family:'Courier New',monospace;font-size:11px;
+  letter-spacing:.02em;padding:7px 12px;
+  border:1px solid var(--rule);border-radius:20px;
+  background:var(--card);color:var(--text2);
+  white-space:nowrap;cursor:pointer;
+  flex-shrink:0;user-select:none;
+  transition:all .12s;
+}
+.chip.active{background:var(--accent);color:#fff;border-color:var(--accent)}
+
+/* Word list */
+.wlist{
+  display:grid;grid-template-columns:repeat(auto-fill,minmax(110px,1fr));
+  gap:6px;
+}
+.witem{
+  background:var(--card);border:1px solid var(--rule);border-radius:8px;
+  padding:10px 12px;cursor:pointer;user-select:none;
+  transition:all .12s;
+}
+.witem:active{transform:scale(.97);border-color:var(--accent)}
+.witem .wi-w{
+  font-family:'Courier New',monospace;font-size:14px;font-weight:600;
+  color:var(--text);
+}
+.witem .wi-c{
+  font-family:'Courier New',monospace;font-size:9px;
+  color:var(--text3);margin-top:3px;letter-spacing:.02em;
+}
+.wlist .empty{
+  grid-column:1/-1;text-align:center;padding:32px 0;color:var(--text3);font-size:14px;
+}
+
+/* Operator cards */
+.op-section{margin-bottom:6px}
+.op-section .op-header{
+  display:flex;justify-content:space-between;align-items:baseline;
+  margin-bottom:8px;
+}
+.op-section .op-word{
+  font-family:'Courier New',monospace;font-size:22px;
+  font-weight:700;color:var(--accent);
+}
+.op-section .op-conj{
+  font-family:'Courier New',monospace;font-size:11px;color:var(--text3);
+}
+.op-combos{
+  display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));
+  gap:5px;margin-top:8px;
+}
+.combo{
+  font-family:'Courier New',monospace;font-size:12px;
+  padding:6px 10px;background:var(--sage-light);
+  border-radius:6px;
+  line-height:1.4;
+}
+.combo .pat{font-weight:600;color:var(--text)}
+.combo .mean{color:var(--sage);margin-left:4px}
+
+/* Flashcard */
+.fc-area{
+  display:flex;flex-direction:column;align-items:center;
+  min-height:50vh;justify-content:center;padding:12px 0;
+}
+.fc-card{
+  background:var(--card);border:1px solid var(--rule);border-radius:12px;
+  width:100%;max-width:340px;min-height:240px;
+  display:flex;flex-direction:column;
+  align-items:center;justify-content:center;
+  padding:32px 24px;cursor:pointer;user-select:none;
+  box-shadow:0 2px 8px rgba(0,0,0,.06);
+  transition:transform .25s ease;
+  position:relative;
+}
+.fc-card:active{transform:scale(.98)}
+.fc-card .fc-w{
+  font-family:'Courier New',monospace;font-size:36px;
+  font-weight:700;color:var(--text);text-align:center;
+  transition:font-size .2s;
+}
+.fc-card .fc-d{
+  font-size:14px;color:var(--text2);text-align:center;margin-top:12px;
+  line-height:1.5;transition:font-size .2s;
+}
+.fc-card.flipped .fc-w{font-size:16px;color:var(--text3)}
+.fc-card.flipped .fc-d{font-size:22px;color:var(--text);font-weight:600}
+.fc-card .fc-hint{
+  font-family:'Courier New',monospace;font-size:10px;
+  color:var(--text3);position:absolute;bottom:12px;
+  letter-spacing:.04em;
+}
+.fc-bar{
+  display:flex;gap:8px;margin-top:16px;width:100%;max-width:340px;
+}
+.fc-bar button{
+  flex:1;padding:10px 0;border:1px solid var(--rule);border-radius:8px;
+  background:var(--card);font-size:14px;cursor:pointer;
+  font-family:system-ui,sans-serif;letter-spacing:.01em;
+  transition:all .1s;
+}
+.fc-bar button:active{transform:scale(.96)}
+.fc-bar .btn-primary{
+  background:var(--accent);color:#fff;border-color:var(--accent);
+}
+.fc-count{
+  font-family:'Courier New',monospace;font-size:13px;
+  color:var(--text2);margin-top:12px;
+}
+
+/* Write panel */
+.write-area textarea{
+  width:100%;min-height:220px;padding:14px;
+  border:1px solid var(--rule);border-radius:8px;
+  font-family:Georgia,'Times New Roman',serif;font-size:15px;
+  line-height:1.8;background:var(--card);color:var(--text);
+  resize:vertical;
+}
+.write-area textarea:focus{border-color:var(--accent)}
+.wstats{
+  display:flex;gap:12px;flex-wrap:wrap;
+  font-family:'Courier New',monospace;font-size:12px;color:var(--text2);
+  margin-top:10px;
+}
+.wstats span{padding:4px 10px;background:var(--card);border-radius:6px;border:1px solid var(--rule)}
+.wstats .ok{color:var(--sage);border-color:var(--sage)}
+.wstats .warn{color:var(--accent);border-color:var(--accent)}
+.nonbasic-tags{margin-top:8px;display:flex;flex-wrap:wrap;gap:4px}
+.nb-tag{
+  font-family:'Courier New',monospace;font-size:11px;
+  padding:3px 8px;background:var(--accent-light);
+  color:var(--accent);border-radius:4px;
+}
+
+/* Speak sections */
+.speak-section{margin-bottom:20px}
+.speak-section h3{
+  font-size:16px;font-weight:700;color:var(--accent);margin-bottom:8px;
+}
+.glider-list{display:flex;flex-wrap:wrap;gap:6px}
+.glider{
+  font-family:'Courier New',monospace;font-size:15px;
+  padding:6px 12px;background:var(--card);border:1px solid var(--rule);
+  border-radius:8px;
+}
+.practice-item{
+  background:var(--card);border:1px solid var(--rule);border-radius:8px;
+  padding:12px 14px;margin-bottom:6px;
+}
+.practice-item .pi-en{font-size:15px;margin-bottom:4px}
+.practice-item .pi-note{
+  font-family:'Courier New',monospace;font-size:11px;color:var(--text3);
+}
+
+/* Info banner */
+.info-banner{
+  background:var(--accent-light);border-left:3px solid var(--accent);
+  padding:10px 14px;border-radius:6px;margin-bottom:12px;
+  font-size:13px;color:var(--text2);line-height:1.6;
+}
+.info-banner em{color:var(--accent);font-style:normal;font-weight:500}
+.info-banner strong{color:var(--text)}
+
+/* Modal overlay for word detail */
+.modal-bg{
+  position:fixed;inset:0;background:rgba(0,0,0,.35);z-index:200;
+  display:flex;align-items:center;justify-content:center;
+  padding:20px;
+}
+.modal-bg:not(.show){display:none}
+.modal-card{
+  background:var(--card);border-radius:12px;padding:24px;
+  width:100%;max-width:320px;
+  text-align:center;
+}
+.modal-card .mw{
+  font-family:'Courier New',monospace;font-size:32px;font-weight:700;
+  color:var(--text);margin-bottom:8px;
+}
+.modal-card .mc{
+  font-size:14px;color:var(--text2);margin-bottom:16px;
+}
+.modal-card button{
+  padding:8px 28px;border-radius:20px;border:1px solid var(--accent);
+  background:var(--accent);color:#fff;font-size:14px;cursor:pointer;
+  font-family:system-ui,sans-serif;
+}
+</style>
+</head>
+<body>
+
+<header id="app-header">
+  <div style="display:flex;align-items:baseline">
+    <span class="h-title">Basic English</span>
+    <span class="h-sub">C.K. Ogden</span>
+  </div>
+  <div style="font-size:13px;color:var(--text3);font-family:system-ui,sans-serif;font-weight:500">850 words</div>
+</header>
+
+<main id="main-view">
+  <!-- WORD BANK -->
+  <div class="tab-view active" id="view-bank">
+    <div class="search-wrap">
+      <input type="text" id="bankSearch" placeholder="Search words...">
+    </div>
+    <div class="chip-scroll" id="bankChips"></div>
+    <div class="wlist" id="bankList"></div>
+  </div>
+
+  <!-- OPERATORS -->
+  <div class="tab-view" id="view-ops">
+    <div class="info-banner">
+      Ogden said: <em>"There are no 'verbs' in Basic English."</em> These 16 operators + 2 auxiliaries replace thousands of verbs through <strong>operator + directive</strong> or <strong>operator + noun</strong>.
+    </div>
+    <div class="chip-scroll" id="opChips"></div>
+    <div id="opList"></div>
+  </div>
+
+  <!-- READ -->
+  <div class="tab-view" id="view-read">
+    <div class="info-banner">
+      <strong>Read first, then speak and write.</strong> Run through all 850 words daily (15 min). Start at 30 words/day. Speed up to 50–100/hr once familiar.
+    </div>
+    <div class="fc-area">
+      <div class="fc-card" id="fcCard" onclick="flipCard()">
+        <div class="fc-w" id="fcW"></div>
+        <div class="fc-d" id="fcD"></div>
+        <div class="fc-hint">tap to flip</div>
+      </div>
+      <div class="fc-bar">
+        <button onclick="fcPrev()" style="flex:.6">←</button>
+        <button class="btn-primary" onclick="fcNext()" style="flex:1">Next →</button>
+        <button onclick="fcShuffle()" style="flex:.6">🔀</button>
+      </div>
+      <div class="fc-count" id="fcCount"></div>
+    </div>
+  </div>
+
+  <!-- WRITE -->
+  <div class="tab-view" id="view-write">
+    <div class="info-banner">
+      <strong>Writing rule:</strong> Write about things, thoughts, and feelings — not words. <em>Never translate word-by-word from your native language.</em>
+    </div>
+    <div class="write-area">
+      <textarea id="writeText" placeholder="Write your journal here using Basic English...&#10;&#10;Today I saw a bird on the roof. The sky was very blue and the air was warm. I had a long walk by the river."></textarea>
+      <div class="wstats">
+        <span id="wsTotal">Words: 0</span>
+        <span id="wsBasic">Basic: 0</span>
+        <span id="wsNon">Non-Basic: 0</span>
+      </div>
+      <div class="nonbasic-tags" id="nbTags"></div>
+    </div>
+  </div>
+
+  <!-- SPEAK -->
+  <div class="tab-view" id="view-speak">
+    <div class="speak-section">
+      <h3>12 Glider Words — do not stress</h3>
+      <div class="glider-list" id="gliderWords"></div>
+    </div>
+    <div class="speak-section">
+      <h3>Sentence Stress</h3>
+      <div class="info-banner">Stress <strong>at least 1 word in every 10</strong>. Pick the semantically most important word. Speak at a natural, fast pace.</div>
+    </div>
+    <div class="speak-section">
+      <h3>Practice Sentences</h3>
+      <div id="practiceSentences"></div>
+    </div>
+  </div>
+</main>
+
+<nav id="tab-bar">
+  <button class="active" data-view="bank">
+    <span class="tb-icon">📇</span><span class="tb-label">Bank</span>
+  </button>
+  <button data-view="ops">
+    <span class="tb-icon">⚙️</span><span class="tb-label">Ops</span>
+  </button>
+  <button data-view="read">
+    <span class="tb-icon">📖</span><span class="tb-label">Read</span>
+  </button>
+  <button data-view="write">
+    <span class="tb-icon">✎</span><span class="tb-label">Write</span>
+  </button>
+  <button data-view="speak">
+    <span class="tb-icon">🗣</span><span class="tb-label">Speak</span>
+  </button>
+</nav>
+
+<div class="modal-bg" id="wordModal" onclick="closeModal(event)">
+  <div class="modal-card">
+    <div class="mw" id="modalWord"></div>
+    <div class="mc" id="modalCat"></div>
+    <button onclick="closeModal()">OK</button>
+  </div>
+</div>
+
+<script>
+// ============================================================
+// WORD BANK DATA
+// ============================================================
+const WORD_BANK = {
+  operations: [
+    "come","get","give","go","keep","let","make","put","seem","take",
+    "be","do","have","say","see","send","may","will",
+    "about","across","after","against","among","at","before","between",
+    "by","down","from","in","off","on","over","through","to","under","up","with",
+    "as","for","of","till","than",
+    "a","the","all","any","every","little","much","no","other","some","such","that","this",
+    "I","he","you","who",
+    "and","because","but","or","if","though","while","how","when","where","why",
+    "again","ever","far","forward","here","near","now","out","still","then","there",
+    "together","well","almost","enough","even","not","only","quite","so","very",
+    "tomorrow","yesterday","north","south","east","west","please","yes"
+  ],
+  things_general: [
+    "account","act","addition","adjustment","advertisement","agreement","air","amount","amusement","animal","answer","apparatus","approval","argument","art","attack","attempt","attention","attraction","authority","back","balance","base","behavior","belief","birth","bit","bite","blood","blow","body","brass","bread","breath","brother","building","burn","burst","business","butter","canvas","care","cause","chalk","chance","change","cloth","coal","color","comfort","committee","company","comparison","competition","condition","connection","control","cook","copper","copy","cork","cotton","cough","country","cover","crack","credit","crime","crush","cry","current","curve","damage","danger","daughter","day","death","debt","decision","degree","design","desire","destruction","detail","development","digestion","direction","discovery","discussion","disease","disgust","distance","distribution","division","doubt","drink","driving","dust","earth","edge","education","effect","end","error","event","example","exchange","existence","expansion","experience","expert","fact","fall","family","father","fear","feeling","fiction","field","fight","fire","flame","flight","flower","fold","food","force","form","friend","front","fruit","glass","gold","government","grain","grass","grip","group","growth","guide","harbor","harmony","hate","hearing","heat","help","history","hole","hope","hour","humor","ice","idea","impulse","increase","industry","ink","insect","instrument","insurance","interest","invention","iron","jelly","join","journey","judge","jump","kick","kiss","knowledge","land","language","laugh","law","lead","learning","leather","letter","level","lift","light","limit","linen","liquid","list","look","loss","love","machine","man","manager","mark","market","mass","meal","measure","meat","meeting","memory","metal","middle","milk","mind","mine","minute","mist","money","month","morning","mother","motion","mountain","move","music","name","nation","need","news","night","noise","note","number","observation","offer","oil","operation","opinion","order","organization","ornament","owner","page","pain","paint","paper","part","paste","payment","peace","person","place","plant","play","pleasure","point","poison","polish","porter","position","powder","power","price","print","process","produce","profit","property","prose","protest","pull","punishment","purpose","push","quality","question","rain","range","rate","ray","reaction","reading","reason","record","regret","relation","religion","representative","request","respect","rest","reward","rhythm","rice","river","road","roll","room","rub","rule","run","salt","sand","scale","science","sea","seat","secretary","selection","self","sense","servant","sex","shade","shake","shame","shock","side","sign","silk","silver","sister","size","sky","sleep","slip","slope","smash","smell","smile","smoke","snow","soap","society","son","song","sort","sound","soup","space","stage","start","statement","steam","steel","step","stitch","stone","stop","story","stretch","structure","substance","sugar","suggestion","summer","support","surprise","swim","system","talk","taste","tax","teaching","tendency","test","theory","thing","thought","thunder","time","tin","top","touch","trade","transport","trick","trouble","turn","twist","unit","use","value","verse","vessel","view","voice","walk","war","wash","waste","water","wave","wax","way","weather","week","weight","wind","wine","winter","woman","wood","wool","word","work","wound","writing","year"
+  ],
+  things_picturable: [
+    "angle","ant","apple","arch","arm","army","baby","bag","ball","band","basin","basket","bath","bed","bee","bell","berry","bird","blade","board","boat","bone","book","boot","bottle","box","boy","brain","brake","branch","brick","bridge","brush","bucket","bulb","button","cake","camera","card","cart","carriage","cat","chain","cheese","chest","chin","church","circle","clock","cloud","coat","collar","comb","cord","cow","cup","curtain","cushion","dog","door","drain","drawer","dress","drop","ear","egg","engine","eye","face","farm","feather","finger","fish","flag","floor","fly","foot","fork","fowl","frame","garden","girl","glove","goat","gun","hair","hammer","hand","hat","head","heart","hook","horn","horse","hospital","house","island","jewel","kettle","key","knee","knife","knot","leaf","leg","library","line","lip","lock","map","match","monkey","moon","mouth","muscle","nail","neck","needle","nerve","net","nose","nut","office","orange","oven","parcel","pen","pencil","picture","pig","pin","pipe","plane","plate","plough","plow","pocket","pot","potato","prison","pump","rail","rat","receipt","ring","rod","roof","root","sail","school","scissors","screw","seed","sheep","shelf","ship","shirt","shoe","skin","skirt","snake","sock","spade","sponge","spoon","spring","square","stamp","star","station","stem","stick","stocking","stomach","store","street","sun","table","tail","thread","throat","thumb","ticket","toe","tongue","tooth","town","train","tray","tree","trousers","umbrella","wall","watch","wheel","whip","whistle","window","wing","wire","worm"
+  ],
+  qualities_general: [
+    "able","acid","angry","automatic","beautiful","black","boiling","bright","broken","brown","cheap","chemical","chief","clean","clear","common","complex","conscious","cut","deep","dependent","early","elastic","electric","equal","fat","fertile","first","fixed","flat","free","frequent","full","general","good","great","grey","gray","hanging","happy","hard","healthy","high","hollow","important","kind","like","living","long","male","married","material","medical","military","natural","necessary","new","normal","open","parallel","past","physical","political","poor","possible","present","private","probable","quick","quiet","ready","red","regular","responsible","right","round","same","second","separate","serious","sharp","smooth","sticky","stiff","straight","strong","sudden","sweet","tall","thick","tight","tired","true","violent","waiting","warm","wet","wide","wise","yellow","young"
+  ],
+  qualities_opposites: [
+    "awake","bad","bent","bitter","blue","certain","cold","complete","cruel","dark","dead","dear","delicate","different","dirty","dry","false","feeble","female","foolish","future","green","ill","last","late","left","loose","loud","low","mixed","narrow","old","opposite","public","rough","sad","safe","secret","short","shut","simple","slow","small","soft","solid","special","strange","thin","white","wrong"
+  ]
+};
+
+const CAT_MAP = {
+  operations:{label:'Operations',short:'Ops'},
+  things_general:{label:'Things · General',short:'T-Gen'},
+  things_picturable:{label:'Things · Picturable',short:'TPic'},
+  qualities_general:{label:'Qualities · General',short:'Q-Gen'},
+  qualities_opposites:{label:'Qualities · Opposites',short:'Q-Opp'}
+};
+
+function buildAllWords(){
+  const out=[];
+  for(const[cat,list]of Object.entries(WORD_BANK)){
+    for(const w of list) out.push({word:w,cat,catLabel:cat+'|'+CAT_MAP[cat].label+'|'+CAT_MAP[cat].short});
+  }
+  return out;
+}
+const ALL_WORDS=buildAllWords();
+
+// ============================================================
+// OPERATORS
+// ============================================================
+const OPERATORS=[
+  {word:"come",group:"movement",conj:"come,comes,came,coming",combos:[["come in","enter"],["come across","find"],["come back","return"],["come to","recover consciousness"],["come up","arise"],["come down","descend"],["come out","emerge"],["come off","detach"]]},
+  {word:"go",group:"movement",conj:"go,goes,went,going,gone",combos:[["go in","enter"],["go on","continue"],["go up","ascend"],["go down","descend"],["go out","exit"],["go through","examine"],["go against","oppose"],["go off","depart/explode"],["go over","review"],["go back","return"],["go forward","advance"],["go with","accompany"]]},
+  {word:"put",group:"handling",conj:"put,puts,put,putting",combos:[["put in","insert"],["put on","don/activate"],["put off","postpone"],["put out","extinguish"],["put up","erect/accommodate"],["put down","suppress/record"],["put through","connect"],["put over","communicate"],["put back","replace"],["put forward","propose"],["put together","assemble"]]},
+  {word:"take",group:"handling",conj:"take,takes,took,taking,taken",combos:[["take in","absorb/deceive"],["take off","remove/depart"],["take up","begin/occupy"],["take down","record/dismantle"],["take on","accept/employ"],["take over","assume control"],["take back","retract/return"],["take out","remove/extract"]]},
+  {word:"give",group:"transfer",conj:"give,gives,gave,giving,given",combos:[["give up","surrender"],["give in","yield"],["give out","distribute"],["give away","donate/reveal"],["give back","return"],["give off","emit"]]},
+  {word:"get",group:"transfer",conj:"get,gets,got,getting,got",combos:[["get up","rise"],["get on","board/progress"],["get off","dismount/leave"],["get through","complete"],["get over","recover"],["get in","enter"],["get out","escape/exit"],["get back","return"],["get down","descend"],["get round","circumvent"]]},
+  {word:"keep",group:"creation",conj:"keep,keeps,kept,keeping,kept",combos:[["keep up","maintain"],["keep on","continue"],["keep off","avoid"],["keep from","refrain"],["keep to","adhere"],["keep back","withhold"]]},
+  {word:"let",group:"creation",conj:"let,lets,let,letting",combos:[["let in","admit"],["let out","release"],["let off","excuse"],["let down","disappoint"],["let up","ease/diminish"]]},
+  {word:"make",group:"creation",conj:"make,makes,made,making,made",combos:[["make up","invent/reconcile"],["make out","discern"],["make off","escape"],["make for","head toward"],["make into","transform"]]},
+  {word:"send",group:"perception",conj:"send,sends,sent,sending,sent",combos:[["send out","dispatch"],["send for","summon"],["send in","submit"],["send back","return"],["send off","dispatch/farewell"]]},
+  {word:"see",group:"perception",conj:"see,sees,saw,seeing,seen",combos:[["see through","perceive truth"],["see to","attend to"],["see off","bid farewell"],["see about","investigate"]]},
+  {word:"say",group:"perception",conj:"say,says,said,saying,said",combos:[["say over","repeat"],["say out","speak fully"],["say to","tell"]]},
+  {word:"be",group:"existence",conj:"am,is,are,was,were,being,been",combos:[["be able","can"],["be like","resemble"],["be against","oppose"],["be for","support"],["be on","continue"],["be off","leave"],["be over","end"],["be up","awake/happening"]]},
+  {word:"have",group:"existence",conj:"have,has,had,having,had",combos:[["have to","must"],["have on","wear"],["have out","settle/extract"],["have over","invite"]]},
+  {word:"do",group:"existence",conj:"do,does,did,doing,done",combos:[["do up","fasten/renovate"],["do with","need/tolerate"],["do without","manage without"],["do over","redo"]]},
+  {word:"seem",group:"existence",conj:"seem,seems,seemed,seeming",combos:[["seem to be","appear"],["seem like","appear similar"],["seem as if","appear as though"]]},
+  {word:"may",group:"auxiliary",conj:"may,might (past)",combos:[["may be","possibly is"],["may have","possibly did/has"],["may do","possibly perform"],["might be","possibly was (less certain)"]]},
+  {word:"will",group:"auxiliary",conj:"will,would (past/conditional)",combos:[["will be","future state"],["will have","future completion"],["will do","future action"],["would be","conditional state"],["would have","conditional possession"]]}
+];
+
+// ============================================================
+// TAB SWITCHING
+// ============================================================
+document.querySelectorAll('#tab-bar button').forEach(btn=>{
+  btn.addEventListener('click',()=>{
+    document.querySelectorAll('#tab-bar button').forEach(b=>b.classList.remove('active'));
+    btn.classList.add('active');
+    document.querySelectorAll('.tab-view').forEach(v=>v.classList.remove('active'));
+    document.getElementById('view-'+btn.dataset.view).classList.add('active');
+  });
+});
+
+// ============================================================
+// WORD BANK
+// ============================================================
+let bankQuery='', bankCat='all';
+const bankChips=[
+  ['all','All (850)'],['operations','Operations (100)'],['things_general','Things·General (400)'],
+  ['things_picturable','Things·Picturable (200)'],['qualities_general','Qualities·General (100)'],
+  ['qualities_opposites','Qualities·Opposites (50)']
+];
+
+document.getElementById('bankChips').innerHTML=bankChips.map(([k,l])=>
+  `<span class="chip${k==='all'?' active':''}" data-cat="${k}">${l}</span>`
+).join('');
+
+document.querySelectorAll('#bankChips .chip').forEach(c=>{
+  c.addEventListener('click',function(){
+    document.querySelectorAll('#bankChips .chip').forEach(x=>x.classList.remove('active'));
+    this.classList.add('active');
+    bankCat=this.dataset.cat;
+    renderBank();
+  });
+});
+
+document.getElementById('bankSearch').addEventListener('input',function(){
+  bankQuery=this.value.toLowerCase();
+  renderBank();
+});
+
+function renderBank(){
+  let words=ALL_WORDS;
+  if(bankCat!=='all') words=words.filter(w=>w.cat===bankCat);
+  if(bankQuery) words=words.filter(w=>w.word.toLowerCase().includes(bankQuery));
+  const el=document.getElementById('bankList');
+  if(words.length===0){
+    el.innerHTML='<div class="empty">No words found</div>';
+    return;
+  }
+  el.innerHTML=words.map(w=>`
+    <div class="witem" onclick="showWordDetail('${w.word}','${CAT_MAP[w.cat].label}')">
+      <div class="wi-w">${w.word}</div>
+      <div class="wi-c">${CAT_MAP[w.cat].short}</div>
+    </div>
+  `).join('');
+}
+
+function showWordDetail(word,cat){
+  document.getElementById('modalWord').textContent=word;
+  document.getElementById('modalCat').textContent=cat;
+  document.getElementById('wordModal').classList.add('show');
+}
+
+function closeModal(e){
+  if(e&&e.target!==document.getElementById('wordModal'))return;
+  document.getElementById('wordModal').classList.remove('show');
+}
+
+renderBank();
+
+// ============================================================
+// OPERATORS
+// ============================================================
+const opGroups=[
+  ['all','All (18)'],['existence','Be/Have/Do/Seem'],['movement','Come/Go'],
+  ['handling','Put/Take'],['transfer','Give/Get'],['creation','Make/Keep/Let'],
+  ['perception','See/Say/Send'],['auxiliary','May/Will']
+];
+document.getElementById('opChips').innerHTML=opGroups.map(([k,l])=>
+  `<span class="chip${k==='all'?' active':''}" data-op="${k}">${l}</span>`
+).join('');
+let opGroup='all';
+
+document.querySelectorAll('#opChips .chip').forEach(c=>{
+  c.addEventListener('click',function(){
+    document.querySelectorAll('#opChips .chip').forEach(x=>x.classList.remove('active'));
+    this.classList.add('active');
+    opGroup=this.dataset.op;
+    renderOps();
+  });
+});
+
+function renderOps(){
+  const ops=opGroup==='all'?OPERATORS:OPERATORS.filter(o=>o.group===opGroup);
+  document.getElementById('opList').innerHTML=ops.map(o=>`
+    <div class="card op-section">
+      <div class="op-header">
+        <span class="op-word">${o.word}</span>
+        <span class="op-conj">${o.conj}</span>
+      </div>
+      <div class="op-combos">
+        ${o.combos.map(c=>
+          `<div class="combo"><span class="pat">${c[0]}</span><span class="mean">— ${c[1]}</span></div>`
+        ).join('')}
+      </div>
+    </div>
+  `).join('');
+}
+renderOps();
+
+// ============================================================
+// FLASHCARDS
+// ============================================================
+let fcIdx=0,fcFlipped=0,fcWords=[...ALL_WORDS];
+function shuffle(a){for(let i=a.length-1;i>0;i--){let j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}}
+shuffle(fcWords);
+
+function fcUpdate(){
+  if(fcIdx>=fcWords.length) fcIdx=0;
+  if(fcIdx<0) fcIdx=fcWords.length-1;
+  const w=fcWords[fcIdx];
+  document.getElementById('fcW').textContent=w.word;
+  document.getElementById('fcD').textContent=CAT_MAP[w.cat].label;
+  document.getElementById('fcCount').textContent=(fcIdx+1)+' / '+fcWords.length;
+  fcFlipped=0;
+  document.getElementById('fcCard').classList.remove('flipped');
+}
+function flipCard(){
+  fcFlipped=!fcFlipped;
+  document.getElementById('fcCard').classList.toggle('flipped',fcFlipped);
+}
+function fcNext(){fcIdx++;fcUpdate()}
+function fcPrev(){fcIdx--;fcUpdate()}
+function fcShuffle(){shuffle(fcWords);fcIdx=0;fcUpdate()}
+
+// Swipe support for flashcards
+let touchStartX=0;
+document.getElementById('fcCard').addEventListener('touchstart',e=>{touchStartX=e.touches[0].clientX});
+document.getElementById('fcCard').addEventListener('touchend',e=>{
+  const dx=e.changedTouches[0].clientX-touchStartX;
+  if(Math.abs(dx)>80){if(dx<0)fcNext();else fcPrev()}
+});
+
+document.addEventListener('keydown',e=>{
+  if(!document.getElementById('view-read').classList.contains('active'))return;
+  if(e.key==='ArrowRight'||e.key===' '){e.preventDefault();fcNext()}
+  if(e.key==='ArrowLeft'){e.preventDefault();fcPrev()}
+  if(e.key==='Enter'||e.key==='f'){e.preventDefault();flipCard()}
+});
+fcUpdate();
+
+// ============================================================
+// WRITE CHECKER
+// ============================================================
+const basicSet=new Set(ALL_WORDS.map(w=>w.word.toLowerCase()));
+const INFLECTED=new Set();
+for(const b of basicSet){
+  INFLECTED.add(b+'s');INFLECTED.add(b+'es');INFLECTED.add(b+'ies');
+  INFLECTED.add(b+'ing');INFLECTED.add(b+'ed');INFLECTED.add(b+'er');INFLECTED.add(b+'ly');
+  if(b.endsWith('e')){INFLECTED.add(b.slice(0,-1)+'ing');INFLECTED.add(b.slice(0,-1)+'ed')}
+}
+const IRREG=['is','am','are','was','were','been','being','has','had','having','does','did','done','doing',
+  'comes','came','coming','goes','went','going','gone','gets','got','getting','gotten',
+  'gives','gave','given','giving','makes','made','making','puts','putting',
+  'takes','took','taken','taking','keeps','kept','keeping','lets','letting',
+  'seems','seemed','seeming','says','said','saying','sees','saw','seen','seeing',
+  'sends','sent','sending','would','might','could',
+  'men','women','children','feet','teeth','mice','sheep',
+  'better','best','worse','worst','more','most','less','least',
+  'him','his','her','its','our','us','them','their','me','my','mine','yours','ours','theirs',
+  'this','that','these','those'];
+const CONTRACTIONS=["i'm","you're","he's","she's","it's","we're","they're","i'll","you'll","he'll","she'll","it'll","we'll","they'll","i'd","you'd","he'd","she'd","it'd","we'd","they'd","don't","doesn't","didn't","won't","wouldn't","can't","isn't","aren't","wasn't","weren't","haven't","hasn't","hadn't","let's"];
+
+function isBasic(w){
+  const c=w.toLowerCase().replace(/[^a-z']/g,'');
+  if(!c||c.length<=1)return true;
+  if(basicSet.has(c))return true;
+  if(INFLECTED.has(c))return true;
+  if(IRREG.includes(c))return true;
+  if(CONTRACTIONS.includes(c))return true;
+  if(/^\d+$/.test(c))return true;
+  if(/^\d+(st|nd|rd|th)$/.test(c))return true;
+  return false;
+}
+
+document.getElementById('writeText').addEventListener('input',function(){
+  const text=this.value;
+  const words=text.match(/\b[\w']+\b/g)||[];
+  const nonBasic=[];
+  for(const w of words)if(!isBasic(w))nonBasic.push(w.toLowerCase().replace(/[^a-z']/g,''));
+  const uniq=[...new Set(nonBasic)];
+
+  document.getElementById('wsTotal').textContent='Words: '+words.length;
+  document.getElementById('wsBasic').textContent='Basic: '+(words.length-nonBasic.length);
+  const nbEl=document.getElementById('wsNon');
+  nbEl.textContent='Non-Basic: '+nonBasic.length;
+  nbEl.className=nonBasic.length===0?'ok':'warn';
+
+  const tags=document.getElementById('nbTags');
+  if(uniq.length>0){
+    tags.innerHTML=uniq.map(w=>`<span class="nb-tag">${w}</span>`).join('');
+  }else{
+    tags.innerHTML=text.trim()?'<span style="font-size:12px;color:var(--sage)">✓ All words are Basic English</span>':'';
+  }
+});
+
+// ============================================================
+// SPEAK
+// ============================================================
+document.getElementById('gliderWords').innerHTML=
+  ["a","the","and","of","for","from","to","than","is","some","have","that"]
+  .map(g=>`<span class="glider">${g}</span>`).join('');
+
+const PRACTICE=[
+  {en:"I will put the record on the machine now.",note:"Stress: record,machine,now · Glide: the,on,the"},
+  {en:"The book is on the table in the room.",note:"Stress: book,table,room · Glide: the,is,on,the,in,the"},
+  {en:"He went to get a glass of water from the kitchen.",note:"Stress: went,get,glass,water,kitchen · Glide: to,a,of,from,the"},
+  {en:"She gave a quick look at the letter and put it down.",note:"Stress: gave,quick,look,letter,put,down · Glide: a,at,the,and"},
+  {en:"If you keep on going, you will come to the station.",note:"Stress: keep,going,come,station · Glide: you,on,to,the"},
+  {en:"The small boy made an attempt to get the ball.",note:"Stress: small,boy,made,attempt,get,ball · Glide: the,an,to,the"},
+  {en:"They have been waiting for news from the town.",note:"Stress: waiting,news,town · Glide: have,been,for,from,the"},
+  {en:"It is not hard to say what is in your mind.",note:"Stress: hard,say,mind · Glide: it,is,to,what,is,in,your"}
+];
+document.getElementById('practiceSentences').innerHTML=PRACTICE.map(s=>`
+  <div class="practice-item">
+    <div class="pi-en">${s.en}</div>
+    <div class="pi-note">${s.note}</div>
+  </div>
+`).join('');
+
+// ============================================================
+// SERVICE WORKER
+// ============================================================
+if('serviceWorker' in navigator){
+  navigator.serviceWorker.register('./sw.js').catch(()=>{});
+}
+</script>
+</body>
+</html>
